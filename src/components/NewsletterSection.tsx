@@ -5,23 +5,53 @@ import { Input } from "@/components/ui/input";
 import { CoffeeSplash } from "./CoffeeSplash";
 import { SectionBeans } from "./SectionBeans";
 import { Mail, CheckCircle } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 export function NewsletterSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
   const [email, setEmail] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
+    if (!email) return;
+
+    setIsLoading(true);
+    
+    const { error } = await supabase
+      .from("newsletter_subscribers")
+      .insert({ email });
+
+    if (error) {
+      if (error.code === "23505") {
+        toast({
+          title: "Already subscribed",
+          description: "This email is already on our list!",
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: "Failed to subscribe. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } else {
       setIsSubmitted(true);
-      // Reset after animation
+      toast({
+        title: "Welcome to the family!",
+        description: "You've been added to our newsletter.",
+      });
       setTimeout(() => {
         setEmail("");
         setIsSubmitted(false);
       }, 3000);
     }
+    
+    setIsLoading(false);
   };
 
   return (
@@ -87,7 +117,7 @@ export function NewsletterSection() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="h-12 bg-background border-border focus:border-primary pl-4 pr-4"
-                disabled={isSubmitted}
+                disabled={isSubmitted || isLoading}
               />
             </div>
             <Button
@@ -95,7 +125,7 @@ export function NewsletterSection() {
               variant="hero"
               size="lg"
               className="min-w-[140px]"
-              disabled={isSubmitted}
+              disabled={isSubmitted || isLoading}
             >
               {isSubmitted ? (
                 <motion.span
@@ -106,6 +136,11 @@ export function NewsletterSection() {
                   <CheckCircle className="w-5 h-5" />
                   Subscribed!
                 </motion.span>
+              ) : isLoading ? (
+                <span className="flex items-center gap-2">
+                  <span className="w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
+                  Subscribing...
+                </span>
               ) : (
                 "Subscribe"
               )}

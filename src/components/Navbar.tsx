@@ -1,18 +1,29 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ShoppingBag } from "lucide-react";
+import { Menu, X, ShoppingBag, User, LogOut, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { useAuth } from "@/hooks/useAuth";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const navLinks = [
-  { label: "Shop", href: "#shop" },
-  { label: "Our Story", href: "#story" },
-  { label: "Brewing", href: "#brewing" },
-  { label: "Visit Us", href: "#visit" },
+  { label: "Shop", href: "/shop" },
+  { label: "Blog", href: "/blog" },
+  { label: "Our Story", href: "/#story" },
 ];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { user, isAdmin, signOut } = useAuth();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,6 +33,10 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
 
   return (
     <header
@@ -33,29 +48,35 @@ export function Navbar() {
     >
       <nav className="container max-w-6xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
         {/* Logo */}
-        <a
-          href="/"
+        <Link
+          to="/"
           className="text-lg md:text-xl font-display tracking-[0.2em] text-foreground uppercase hover:text-primary transition-colors"
         >
           TOMOCA
-        </a>
+        </Link>
 
         {/* Desktop navigation */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 relative group"
+              to={link.href}
+              className={`text-sm transition-colors duration-200 relative group ${
+                location.pathname === link.href 
+                  ? "text-primary" 
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
               {link.label}
               <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-200 group-hover:w-full" />
-            </a>
+            </Link>
           ))}
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          
           <Button
             variant="ghost"
             size="icon"
@@ -67,6 +88,44 @@ export function Navbar() {
               0
             </span>
           </Button>
+
+          {/* Auth / User Menu */}
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="text-foreground">
+                  <User className="w-5 h-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48 bg-card border-border">
+                <div className="px-3 py-2 text-sm">
+                  <p className="font-medium truncate">{user.email}</p>
+                  {isAdmin && (
+                    <p className="text-xs text-primary">Admin</p>
+                  )}
+                </div>
+                <DropdownMenuSeparator />
+                {isAdmin && (
+                  <DropdownMenuItem asChild>
+                    <Link to="/admin" className="cursor-pointer">
+                      <Settings className="w-4 h-4 mr-2" />
+                      Admin Dashboard
+                    </Link>
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuItem onClick={handleSignOut} className="cursor-pointer text-destructive">
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Sign Out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link to="/login">
+              <Button variant="ghost" size="sm" className="hidden md:inline-flex">
+                Sign In
+              </Button>
+            </Link>
+          )}
 
           {/* Mobile menu toggle */}
           <Button
@@ -98,18 +157,53 @@ export function Navbar() {
           >
             <div className="container px-6 py-6 flex flex-col gap-4">
               {navLinks.map((link, index) => (
-                <motion.a
+                <motion.div
                   key={link.label}
-                  href={link.href}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.05 }}
-                  className="text-lg font-display text-foreground hover:text-primary transition-colors py-2"
-                  onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  {link.label}
-                </motion.a>
+                  <Link
+                    to={link.href}
+                    className="text-lg font-display text-foreground hover:text-primary transition-colors py-2 block"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
               ))}
+              
+              {!user && (
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: navLinks.length * 0.05 }}
+                >
+                  <Link
+                    to="/login"
+                    className="text-lg font-display text-primary hover:text-primary/80 transition-colors py-2 block"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Sign In
+                  </Link>
+                </motion.div>
+              )}
+
+              {isAdmin && (
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: (navLinks.length + 1) * 0.05 }}
+                >
+                  <Link
+                    to="/admin"
+                    className="text-lg font-display text-foreground hover:text-primary transition-colors py-2 block"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Admin Dashboard
+                  </Link>
+                </motion.div>
+              )}
             </div>
           </motion.div>
         )}
