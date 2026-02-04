@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ShoppingBag, User, LogOut, Settings } from "lucide-react";
+import { Menu, X, ShoppingBag, User, LogOut, Settings, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { BeanDensityControl } from "@/components/BeanDensityControl";
 import { useAuth } from "@/hooks/useAuth";
 import {
   DropdownMenu,
@@ -15,8 +16,8 @@ import {
 
 const navLinks = [
   { label: "Shop", href: "/shop" },
-  { label: "Blog", href: "/blog" },
-  { label: "Our Story", href: "/#story" },
+  { label: "Our Story", href: "/our-story" },
+  { label: "Journal", href: "/blog" },
 ];
 
 export function Navbar() {
@@ -74,8 +75,23 @@ export function Navbar() {
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
+          <BeanDensityControl />
           <ThemeToggle />
+          
+          {user && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="relative text-foreground"
+              aria-label="Wishlist"
+              asChild
+            >
+              <Link to="/wishlist">
+                <Heart className="w-5 h-5" />
+              </Link>
+            </Button>
+          )}
           
           <Button
             variant="ghost"

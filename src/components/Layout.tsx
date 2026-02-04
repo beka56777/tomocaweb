@@ -1,17 +1,27 @@
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
-import { GlobalBeans } from "./GlobalBeans";
+import { EnhancedGlobalBeans } from "./EnhancedGlobalBeans";
+
+type PageIntensity = "default" | "heritage" | "purpose" | "collection";
 
 interface LayoutProps {
   children: React.ReactNode;
   showGlobalBeans?: boolean;
   beanCount?: number;
+  pageIntensity?: PageIntensity;
 }
 
-export function Layout({ children, showGlobalBeans = true, beanCount }: LayoutProps) {
+export function Layout({ 
+  children, 
+  showGlobalBeans = true, 
+  beanCount,
+  pageIntensity = "default" 
+}: LayoutProps) {
   return (
     <div className="min-h-screen bg-background text-foreground relative">
-      {showGlobalBeans && <GlobalBeans count={beanCount} />}
+      {showGlobalBeans && (
+        <EnhancedGlobalBeans baseCount={beanCount} pageIntensity={pageIntensity} />
+      )}
       <Navbar />
       <main className="relative z-10">
         {children}
