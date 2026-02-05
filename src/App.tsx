@@ -13,8 +13,10 @@ import ProductView from "./pages/ProductView";
 import Blog from "./pages/Blog";
 import Admin from "./pages/Admin";
 import OurStory from "./pages/OurStory";
-import Wishlist from "./pages/Wishlist";
-import NotFound from "./pages/NotFound";
+ import Wishlist from "./pages/Wishlist";
+ import Locations from "./pages/Locations";
+ import Regions from "./pages/Regions";
+ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
@@ -35,8 +37,10 @@ const App = () => (
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:slug" element={<Blog />} />
                 <Route path="/our-story" element={<OurStory />} />
-                <Route path="/wishlist" element={<Wishlist />} />
-                <Route path="/admin" element={<Admin />} />
+                 <Route path="/wishlist" element={<Wishlist />} />
+                 <Route path="/locations" element={<Locations />} />
+                 <Route path="/regions" element={<Regions />} />
+                 <Route path="/admin" element={<Admin />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
