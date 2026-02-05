@@ -5,32 +5,62 @@ import { Star, ShoppingBag } from "lucide-react";
 import { CoffeeSplash } from "./CoffeeSplash";
 import { SectionBeans } from "./SectionBeans";
 
-const products = [
-  {
-    name: "Yirgacheffe Reserve",
-    origin: "Yirgacheffe, Ethiopia",
-    notes: "Floral, bergamot, honey",
-    price: "$24",
-    rating: 4.9,
-    color: "from-amber-900/80 to-amber-950",
-  },
-  {
-    name: "Sidamo Dark",
-    origin: "Sidamo, Ethiopia",
-    notes: "Chocolate, berry, wine",
-    price: "$22",
-    rating: 4.8,
-    color: "from-stone-800/80 to-stone-950",
-  },
-  {
-    name: "Harrar Bold",
-    origin: "Harrar, Ethiopia",
-    notes: "Fruity, wild, complex",
-    price: "$26",
-    rating: 4.9,
-    color: "from-orange-900/80 to-orange-950",
-  },
-];
+ const products = [
+   {
+     name: "Yirgacheffe Reserve",
+     origin: "Yirgacheffe, Ethiopia",
+     notes: "Floral, bergamot, jasmine",
+     price: "$24",
+     rating: 4.9,
+     color: "from-amber-900/80 to-amber-950",
+     description: "The crown jewel of Ethiopian coffee with unmistakable floral and citrus character.",
+   },
+   {
+     name: "Sidamo Heritage",
+     origin: "Sidamo/Sidama, Ethiopia",
+     notes: "Berry, citrus, wine",
+     price: "$22",
+     rating: 4.8,
+     color: "from-stone-800/80 to-stone-950",
+     description: "Complex coffees with a perfect balance of fruit and wine notes from Sidama region.",
+   },
+   {
+     name: "Harrar Wild",
+     origin: "Harrar, Ethiopia",
+     notes: "Blueberry, wine, spice",
+     price: "$26",
+     rating: 4.9,
+     color: "from-orange-900/80 to-orange-950",
+     description: "Ethiopia's most distinctive natural-processed coffee with intense fruit-forward flavors.",
+   },
+   {
+     name: "Guji Selection",
+     origin: "Guji, Ethiopia",
+     notes: "Stone fruit, floral, tea-like",
+     price: "$25",
+     rating: 4.9,
+     color: "from-rose-900/80 to-rose-950",
+     description: "An emerging star with remarkable complexity and intense fruit character from ancient forests.",
+   },
+   {
+     name: "Limu Classic",
+     origin: "Limu, Ethiopia",
+     notes: "Wine, spice, sweet",
+     price: "$21",
+     rating: 4.7,
+     color: "from-emerald-900/80 to-emerald-950",
+     description: "Well-balanced profile with gentle complexity and subtle sweetness from western forests.",
+   },
+   {
+     name: "Djimma Blend",
+     origin: "Djimma/Djamma, Ethiopia",
+     notes: "Mild, nutty, chocolate",
+     price: "$19",
+     rating: 4.6,
+     color: "from-yellow-900/80 to-yellow-950",
+     description: "Ethiopia's heartland coffee with characteristic mild, balanced profile and low acidity.",
+   },
+ ];
 
 export function ProductShowcase() {
   const sectionRef = useRef<HTMLDivElement>(null);

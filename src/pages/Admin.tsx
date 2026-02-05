@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Plus, Pencil, Trash2, Upload, Package, ImageIcon, Video, Star, Coffee } from "lucide-react";
+ import { Users, MapPin } from "lucide-react";
 import { Navigate } from "react-router-dom";
 import {
   Dialog,
@@ -22,6 +23,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AdminStoryMedia } from "@/components/admin/AdminStoryMedia";
 import { AdminReviews } from "@/components/admin/AdminReviews";
 import { BeanDensityAdmin } from "@/components/admin/BeanDensityAdmin";
+ import { AdminUserRoles } from "@/components/admin/AdminUserRoles";
+ import { AdminLocations } from "@/components/admin/AdminLocations";
 
 interface Product {
   id: string;
@@ -233,6 +236,12 @@ export default function Admin() {
               <TabsTrigger value="reviews" className="flex items-center gap-2">
                 <Star className="w-4 h-4" /> Reviews
               </TabsTrigger>
+               <TabsTrigger value="locations" className="flex items-center gap-2">
+                 <MapPin className="w-4 h-4" /> Locations
+               </TabsTrigger>
+               <TabsTrigger value="users" className="flex items-center gap-2">
+                 <Users className="w-4 h-4" /> Users
+               </TabsTrigger>
               <TabsTrigger value="settings" className="flex items-center gap-2">
                 <Coffee className="w-4 h-4" /> Settings
               </TabsTrigger>
@@ -486,6 +495,16 @@ export default function Admin() {
               <AdminReviews />
             </TabsContent>
 
+             {/* Locations Tab */}
+             <TabsContent value="locations">
+               <AdminLocations />
+             </TabsContent>
+ 
+             {/* Users Tab */}
+             <TabsContent value="users">
+               <AdminUserRoles />
+             </TabsContent>
+ 
             {/* Settings Tab */}
             <TabsContent value="settings">
               <BeanDensityAdmin />

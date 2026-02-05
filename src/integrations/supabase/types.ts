@@ -56,6 +56,48 @@ export type Database = {
         }
         Relationships: []
       }
+      coffee_regions: {
+        Row: {
+          altitude_range: string | null
+          created_at: string | null
+          description: string | null
+          display_name: string
+          display_order: number | null
+          flavor_notes: string[] | null
+          harvest_season: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          name: string
+        }
+        Insert: {
+          altitude_range?: string | null
+          created_at?: string | null
+          description?: string | null
+          display_name: string
+          display_order?: number | null
+          flavor_notes?: string[] | null
+          harvest_season?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          name: string
+        }
+        Update: {
+          altitude_range?: string | null
+          created_at?: string | null
+          description?: string | null
+          display_name?: string
+          display_order?: number | null
+          flavor_notes?: string[] | null
+          harvest_season?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          name?: string
+        }
+        Relationships: []
+      }
       newsletter_subscribers: {
         Row: {
           email: string
@@ -314,6 +356,63 @@ export type Database = {
           updated_at?: string | null
           updated_by?: string | null
           value?: Json
+        }
+        Relationships: []
+      }
+      store_locations: {
+        Row: {
+          address: string
+          city: string
+          country: string
+          created_at: string | null
+          email: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          is_flagship: boolean | null
+          latitude: number | null
+          longitude: number | null
+          name: string
+          opening_hours: Json | null
+          phone: string | null
+          region: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          address: string
+          city: string
+          country?: string
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          is_flagship?: boolean | null
+          latitude?: number | null
+          longitude?: number | null
+          name: string
+          opening_hours?: Json | null
+          phone?: string | null
+          region?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          address?: string
+          city?: string
+          country?: string
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          is_flagship?: boolean | null
+          latitude?: number | null
+          longitude?: number | null
+          name?: string
+          opening_hours?: Json | null
+          phone?: string | null
+          region?: string | null
+          updated_at?: string | null
         }
         Relationships: []
       }

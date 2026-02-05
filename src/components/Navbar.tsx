@@ -14,11 +14,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const navLinks = [
-  { label: "Shop", href: "/shop" },
-  { label: "Our Story", href: "/our-story" },
-  { label: "Journal", href: "/blog" },
-];
+ const navLinks = [
+   { label: "Shop", href: "/shop" },
+   { label: "Regions", href: "/regions" },
+   { label: "Locations", href: "/locations" },
+   { label: "Our Story", href: "/our-story" },
+   { label: "Journal", href: "/blog" },
+ ];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
