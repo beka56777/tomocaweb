@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import tomocaLogo from "@/assets/tomoca-logo.png";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ShoppingBag, User, LogOut, Settings, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -53,9 +54,12 @@ export function Navbar() {
         {/* Logo */}
         <Link
           to="/"
-          className="text-lg md:text-xl font-display tracking-[0.2em] text-foreground uppercase hover:text-primary transition-colors"
+          className="flex items-center gap-2 hover:opacity-80 transition-opacity"
         >
-          TOMOCA
+          <img src={tomocaLogo} alt="TOMOCA" className="h-10 md:h-12 w-auto" />
+          <span className="text-lg md:text-xl font-display tracking-[0.2em] text-foreground uppercase">
+            TOMOCA
+          </span>
         </Link>
 
         {/* Desktop navigation */}
