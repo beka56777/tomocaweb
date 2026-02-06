@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { CoffeeSplash } from "./CoffeeSplash";
 import { SectionBeans } from "./SectionBeans";
+import tomocaLady from "@/assets/tomoca-lady.jpg";
 
 export function StorySection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -43,61 +44,69 @@ export function StorySection() {
               whileHover={{ rotateY: 5, scale: 1.02 }}
               transition={{ type: "spring", stiffness: 200, damping: 20 }}
             >
-              {/* Main image container with 3D effect */}
+              {/* Main image container with paintbrush effect */}
               <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-background relative shadow-elevated transform-gpu">
-                {/* Stylized heritage image */}
-                <div className="absolute inset-0 bg-gradient-to-br from-bean-medium via-bean-dark to-espresso">
-                  {/* Layered depth effect */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 to-transparent" />
+                {/* Paintbrush textured background */}
+                <div className="absolute inset-0">
+                  {/* Base warm tone */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-[hsl(30_40%_65%)] via-[hsl(25_35%_55%)] to-[hsl(20_30%_40%)]" />
                   
-                  {/* Year display with 3D effect */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <motion.span 
-                      className="text-[100px] md:text-[120px] font-display text-cream/15 leading-none"
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ duration: 1, delay: 0.3 }}
-                    >
-                      1953
-                    </motion.span>
-                    <motion.span 
-                      className="text-sm tracking-[0.4em] uppercase text-cream/30 mt-4"
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={isInView ? { opacity: 1, y: 0 } : {}}
-                      transition={{ duration: 0.6, delay: 0.5 }}
-                    >
-                      Addis Ababa
-                    </motion.span>
-                  </div>
-
-                  {/* Coffee steam effect */}
-                  <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2">
-                    {[...Array(3)].map((_, i) => (
-                      <motion.div
-                        key={i}
-                        className="absolute w-1 rounded-full bg-cream/10"
-                        style={{
-                          height: 40 + i * 20,
-                          left: i * 12 - 12,
-                        }}
-                        animate={{
-                          y: [0, -30, 0],
-                          opacity: [0.1, 0.3, 0.1],
-                          scaleY: [1, 1.2, 1],
-                        }}
-                        transition={{
-                          duration: 3 + i * 0.5,
-                          repeat: Infinity,
-                          delay: i * 0.3,
-                        }}
-                      />
-                    ))}
-                  </div>
+                  {/* Paint stroke textures via layered gradients */}
+                  <div className="absolute inset-0 opacity-40" style={{
+                    background: `
+                      radial-gradient(ellipse 80% 20% at 20% 30%, hsl(35 50% 70% / 0.6), transparent),
+                      radial-gradient(ellipse 60% 30% at 70% 20%, hsl(28 45% 55% / 0.5), transparent),
+                      radial-gradient(ellipse 90% 15% at 40% 70%, hsl(22 40% 50% / 0.4), transparent),
+                      radial-gradient(ellipse 50% 40% at 80% 60%, hsl(30 35% 60% / 0.3), transparent)
+                    `
+                  }} />
+                  
+                  {/* Diagonal brush strokes */}
+                  <div className="absolute inset-0 opacity-20" style={{
+                    background: `
+                      repeating-linear-gradient(135deg, transparent, transparent 8px, hsl(32 40% 60% / 0.3) 8px, hsl(32 40% 60% / 0.3) 10px),
+                      repeating-linear-gradient(45deg, transparent, transparent 12px, hsl(25 35% 50% / 0.2) 12px, hsl(25 35% 50% / 0.2) 14px)
+                    `
+                  }} />
+                  
+                  {/* Rough edge paint splatters */}
+                  <div className="absolute -top-4 -left-4 w-32 h-32 bg-[hsl(35_50%_70%/0.3)] rounded-full blur-2xl" />
+                  <div className="absolute -bottom-6 -right-6 w-40 h-40 bg-[hsl(25_40%_50%/0.25)] rounded-full blur-3xl" />
+                  <div className="absolute top-1/3 -right-8 w-24 h-48 bg-[hsl(30_45%_60%/0.2)] rounded-full blur-2xl rotate-45" />
+                </div>
+                
+                {/* The Lady image */}
+                <img 
+                  src={tomocaLady} 
+                  alt="TOMOCA heritage - Ethiopian coffee lady" 
+                  className="absolute inset-0 w-full h-full object-cover object-top mix-blend-multiply opacity-90"
+                />
+                
+                {/* Overlay for depth */}
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso/40 via-transparent to-transparent" />
+                
+                {/* Year display overlaid */}
+                <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center">
+                  <motion.span 
+                    className="text-[60px] md:text-[80px] font-display text-cream/80 leading-none drop-shadow-lg"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ duration: 1, delay: 0.3 }}
+                  >
+                    1953
+                  </motion.span>
+                  <motion.span 
+                    className="text-xs tracking-[0.4em] uppercase text-cream/60 mt-2"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.6, delay: 0.5 }}
+                  >
+                    Addis Ababa
+                  </motion.span>
                 </div>
 
-                {/* Decorative frame with glow */}
-                <div className="absolute inset-4 border border-cream/20 rounded-xl pointer-events-none" />
-                <div className="absolute inset-4 border border-primary/10 rounded-xl blur-sm pointer-events-none" />
+                {/* Decorative frame */}
+                <div className="absolute inset-4 border border-cream/15 rounded-xl pointer-events-none" />
               </div>
 
               {/* Floating accent orb */}
