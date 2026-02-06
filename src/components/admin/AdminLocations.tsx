@@ -5,7 +5,7 @@
  import { Textarea } from "@/components/ui/textarea";
  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
  import { useToast } from "@/hooks/use-toast";
- import { MapPin, Plus, Trash2, Edit2, Star, X, Check } from "lucide-react";
+ import { MapPin, Plus, Trash2, Edit2, Star, X, Check, Upload, ImageIcon } from "lucide-react";
  import { Switch } from "@/components/ui/switch";
  import { Label } from "@/components/ui/label";
  import {
@@ -34,17 +34,20 @@
    const [loading, setLoading] = useState(true);
    const [isDialogOpen, setIsDialogOpen] = useState(false);
    const [editingLocation, setEditingLocation] = useState<StoreLocation | null>(null);
-   const [formData, setFormData] = useState({
-     name: "",
-     address: "",
-     city: "",
-     region: "",
-     country: "Ethiopia",
-     phone: "",
-     is_flagship: false,
-     is_active: true,
-     image_url: "",
-   });
+  const [uploading, setUploading] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    address: "",
+    city: "",
+    region: "",
+    country: "Ethiopia",
+    phone: "",
+    is_flagship: false,
+    is_active: true,
+    image_url: "",
+    latitude: "",
+    longitude: "",
+  });
    const { toast } = useToast();
  
    useEffect(() => {
@@ -73,17 +76,19 @@
        return;
      }
  
-     const locationData = {
-       name: formData.name,
-       address: formData.address,
-       city: formData.city,
-       region: formData.region || null,
-       country: formData.country,
-       phone: formData.phone || null,
-       is_flagship: formData.is_flagship,
-       is_active: formData.is_active,
-       image_url: formData.image_url || null,
-     };
+    const locationData = {
+      name: formData.name,
+      address: formData.address,
+      city: formData.city,
+      region: formData.region || null,
+      country: formData.country,
+      phone: formData.phone || null,
+      is_flagship: formData.is_flagship,
+      is_active: formData.is_active,
+      image_url: formData.image_url || null,
+      latitude: formData.latitude ? parseFloat(formData.latitude) : null,
+      longitude: formData.longitude ? parseFloat(formData.longitude) : null,
+    };
  
      if (editingLocation) {
        const { error } = await supabase
@@ -133,26 +138,30 @@
        region: location.region || "",
        country: location.country,
        phone: location.phone || "",
-       is_flagship: location.is_flagship || false,
-       is_active: location.is_active ?? true,
-       image_url: location.image_url || "",
-     });
+      is_flagship: location.is_flagship || false,
+      is_active: location.is_active ?? true,
+      image_url: location.image_url || "",
+      latitude: (location as any).latitude?.toString() || "",
+      longitude: (location as any).longitude?.toString() || "",
+    });
      setIsDialogOpen(true);
    };
  
    const resetForm = () => {
      setEditingLocation(null);
-     setFormData({
-       name: "",
-       address: "",
-       city: "",
-       region: "",
-       country: "Ethiopia",
-       phone: "",
-       is_flagship: false,
-       is_active: true,
-       image_url: "",
-     });
+    setFormData({
+      name: "",
+      address: "",
+      city: "",
+      region: "",
+      country: "Ethiopia",
+      phone: "",
+      is_flagship: false,
+      is_active: true,
+      image_url: "",
+      latitude: "",
+      longitude: "",
+    });
    };
  
    const toggleActive = async (id: string, currentStatus: boolean) => {
@@ -232,14 +241,71 @@
                    placeholder="+251 11 222 3456"
                  />
                </div>
-               <div>
-                 <Label>Image URL</Label>
-                 <Input
-                   value={formData.image_url}
-                   onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-                   placeholder="https://..."
-                 />
-               </div>
+              <div>
+                  <Label>Location Image</Label>
+                  <div className="flex items-center gap-3">
+                    <div className="w-16 h-16 bg-secondary rounded-lg flex items-center justify-center overflow-hidden shrink-0">
+                      {formData.image_url ? (
+                        <img src={formData.image_url} alt="Preview" className="w-full h-full object-cover" />
+                      ) : (
+                        <ImageIcon className="w-6 h-6 text-muted-foreground" />
+                      )}
+                    </div>
+                    <div className="flex-1 space-y-2">
+                      <Input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        id="location-image-upload"
+                        disabled={uploading}
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          setUploading(true);
+                          const ext = file.name.split(".").pop();
+                          const path = `locations/${Date.now()}.${ext}`;
+                          const { error } = await supabase.storage.from("product-images").upload(path, file);
+                          if (error) {
+                            toast({ title: "Upload failed", description: error.message, variant: "destructive" });
+                          } else {
+                            const { data } = supabase.storage.from("product-images").getPublicUrl(path);
+                            setFormData({ ...formData, image_url: data.publicUrl });
+                          }
+                          setUploading(false);
+                        }}
+                      />
+                      <label htmlFor="location-image-upload">
+                        <Button type="button" variant="outline" size="sm" className="cursor-pointer" asChild>
+                          <span><Upload className="w-3 h-3 mr-1" />{uploading ? "Uploading..." : "Upload"}</span>
+                        </Button>
+                      </label>
+                      <Input
+                        value={formData.image_url}
+                        onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
+                        placeholder="Or paste URL..."
+                        className="text-xs"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label>Latitude</Label>
+                    <Input
+                      value={formData.latitude}
+                      onChange={(e) => setFormData({ ...formData, latitude: e.target.value })}
+                      placeholder="9.0054"
+                    />
+                  </div>
+                  <div>
+                    <Label>Longitude</Label>
+                    <Input
+                      value={formData.longitude}
+                      onChange={(e) => setFormData({ ...formData, longitude: e.target.value })}
+                      placeholder="38.7636"
+                    />
+                  </div>
+                </div>
                <div className="flex items-center justify-between">
                  <Label>Flagship Store</Label>
                  <Switch
