@@ -56,7 +56,7 @@ export function Navbar() {
           to="/"
           className="flex items-center gap-2 hover:opacity-80 transition-opacity"
         >
-          <img src={tomocaLogo} alt="TOMOCA" className="h-10 md:h-12 w-auto" />
+          <img src={tomocaLogo} alt="TOMOCA" className="h-8 md:h-10 w-auto" />
           <span className="text-lg md:text-xl font-display tracking-[0.2em] text-foreground uppercase">
             TOMOCA
           </span>
