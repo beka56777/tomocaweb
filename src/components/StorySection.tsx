@@ -37,15 +37,15 @@ export function StorySection() {
             initial={{ opacity: 0, x: -60 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.9, ease: [0.22, 0.61, 0.36, 1] }}
-            className="relative perspective-1000"
+            className="relative perspective-1000 group"
           >
-            <motion.div 
-              className="relative"
-              whileHover={{ rotateY: 5, scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 200, damping: 20 }}
+          <motion.div 
+              className="relative cursor-pointer"
+              whileHover={{ rotateY: 5, scale: 1.03 }}
+              transition={{ type: "spring", stiffness: 140, damping: 28 }}
             >
               {/* Main image container with paintbrush effect */}
-              <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-background relative shadow-elevated transform-gpu">
+              <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-background relative shadow-elevated transform-gpu">
                 {/* Paintbrush textured background */}
                 <div className="absolute inset-0">
                   {/* Base warm tone */}
@@ -79,7 +79,7 @@ export function StorySection() {
                 <img 
                   src={tomocaLady} 
                   alt="TOMOCA heritage - Ethiopian coffee lady" 
-                  className="absolute inset-0 w-full h-full object-cover object-top mix-blend-multiply opacity-90"
+                  className="absolute inset-0 w-full h-full object-cover object-top mix-blend-multiply opacity-90 transition-all duration-700 group-hover:opacity-100 group-hover:mix-blend-normal group-hover:scale-105"
                 />
                 
                 {/* Overlay for depth */}
