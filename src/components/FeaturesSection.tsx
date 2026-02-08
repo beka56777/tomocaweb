@@ -44,7 +44,7 @@ export function FeaturesSection() {
       <SectionBeans pattern="circle" count={16} />
 
       {/* Enhanced gradient overlay */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_transparent_0%,_hsl(30_12%_10%/0.8)_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_transparent_0%,_hsl(var(--card)/0.8)_60%)]" />
 
       <div className="container max-w-6xl mx-auto px-6 relative z-10">
         {/* Section header */}
