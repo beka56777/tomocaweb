@@ -121,19 +121,19 @@
     --bean-highlight: 35 55% 55%;
     
     --cream: 40 35% 88%;
-    --espresso: 25 50% 15%;
+    --espresso: 25 30% 92%;
     --gold: 38 65% 40%;
     --copper: 25 55% 38%;
     
     /* Light gradients */
-    --gradient-hero: linear-gradient(180deg, hsl(40 30% 96%) 0%, hsl(35 25% 94%) 50%, hsl(40 20% 92%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(40 30% 97%) 0%, hsl(35 25% 95%) 50%, hsl(40 20% 93%) 100%);
     --gradient-bean: linear-gradient(145deg, hsl(32 50% 45%) 0%, hsl(25 40% 25%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(38 65% 40%) 0%, hsl(25 55% 38%) 100%);
     
     /* Light shadows */
-    --shadow-bean: 0 8px 32px -8px hsl(25 40% 20% / 0.15);
-    --shadow-elevated: 0 24px 48px -12px hsl(25 40% 20% / 0.1);
-    --shadow-glow: 0 0 60px -10px hsl(38 65% 40% / 0.2);
+    --shadow-bean: 0 8px 32px -8px hsl(25 40% 20% / 0.12);
+    --shadow-elevated: 0 24px 48px -12px hsl(25 40% 20% / 0.08);
+    --shadow-glow: 0 0 60px -10px hsl(38 65% 40% / 0.15);
 
     --sidebar-background: 40 25% 98%;
     --sidebar-foreground: 25 50% 10%;

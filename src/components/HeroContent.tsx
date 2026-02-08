@@ -1,4 +1,5 @@
 import { motion, MotionValue, useTransform } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowDown } from "lucide-react";
 
@@ -8,7 +9,6 @@ interface HeroContentProps {
 }
 
 export function HeroContent({ scrollProgress, reducedMotion }: HeroContentProps) {
-  // Typography animation: letter-spacing tightens as you scroll
   const letterSpacing = useTransform(scrollProgress, [0, 0.65], ["0.08em", "0.02em"]);
   const headlineOpacity = useTransform(scrollProgress, [0, 0.1, 0.8, 1], [0, 1, 1, 0.8]);
   const headlineY = useTransform(scrollProgress, [0, 0.65], [20, 0]);
@@ -19,33 +19,26 @@ export function HeroContent({ scrollProgress, reducedMotion }: HeroContentProps)
   if (reducedMotion) {
     return (
       <div className="relative z-40 flex flex-col items-center justify-center text-center px-6 max-w-4xl mx-auto">
-        {/* Logo */}
         <div className="mb-8 animate-fade-in">
           <span className="text-2xl md:text-3xl font-display tracking-[0.3em] text-primary uppercase">
             TOMOCA
           </span>
         </div>
-
-        {/* Headline */}
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-medium text-foreground leading-tight mb-6 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
           Ethiopian Heritage,
           <br />
           <span className="text-gradient-gold">Crafted Excellence</span>
         </h1>
-
-        {/* Subhead */}
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
           From the birthplace of coffee to your cup. Premium single-origin beans,
           roasted to perfection in the heart of Addis Ababa since 1953.
         </p>
-
-        {/* CTA */}
         <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
-          <Button variant="hero" size="lg" className="min-w-[200px]">
-            Explore Our Coffee
+          <Button variant="hero" size="lg" className="min-w-[200px]" asChild>
+            <Link to="/shop">Explore Our Coffee</Link>
           </Button>
-          <Button variant="heroOutline" size="lg">
-            Our Story
+          <Button variant="heroOutline" size="lg" asChild>
+            <Link to="/our-story">Our Story</Link>
           </Button>
         </div>
       </div>
@@ -54,7 +47,6 @@ export function HeroContent({ scrollProgress, reducedMotion }: HeroContentProps)
 
   return (
     <div className="relative z-40 flex flex-col items-center justify-center text-center px-6 max-w-4xl mx-auto">
-      {/* Logo */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -66,13 +58,8 @@ export function HeroContent({ scrollProgress, reducedMotion }: HeroContentProps)
         </span>
       </motion.div>
 
-      {/* Headline with animated letter-spacing */}
       <motion.h1
-        style={{
-          letterSpacing,
-          opacity: headlineOpacity,
-          y: headlineY,
-        }}
+        style={{ letterSpacing, opacity: headlineOpacity, y: headlineY }}
         className="text-4xl md:text-6xl lg:text-7xl font-display font-medium text-foreground leading-tight mb-6"
       >
         Ethiopian Heritage,
@@ -80,7 +67,6 @@ export function HeroContent({ scrollProgress, reducedMotion }: HeroContentProps)
         <span className="text-gradient-gold">Crafted Excellence</span>
       </motion.h1>
 
-      {/* Subhead */}
       <motion.p
         style={{ opacity: subheadOpacity }}
         className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10"
@@ -89,20 +75,18 @@ export function HeroContent({ scrollProgress, reducedMotion }: HeroContentProps)
         roasted to perfection in the heart of Addis Ababa since 1953.
       </motion.p>
 
-      {/* CTA Buttons */}
       <motion.div
         style={{ opacity: ctaOpacity, scale: ctaScale }}
         className="flex flex-col sm:flex-row gap-4"
       >
-        <Button variant="hero" size="lg" className="min-w-[200px]">
-          Explore Our Coffee
+        <Button variant="hero" size="lg" className="min-w-[200px]" asChild>
+          <Link to="/shop">Explore Our Coffee</Link>
         </Button>
-        <Button variant="heroOutline" size="lg">
-          Our Story
+        <Button variant="heroOutline" size="lg" asChild>
+          <Link to="/our-story">Our Story</Link>
         </Button>
       </motion.div>
 
-      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
