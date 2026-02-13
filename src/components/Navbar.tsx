@@ -38,9 +38,10 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleSignOut = async () => {
-    await signOut();
-  };
+ const handleSignOut = async () => {
+  await signOut();
+  setIsMobileMenuOpen(false); // optional: close mobile menu if open
+};
 
   return (
     <header
@@ -135,10 +136,12 @@ export function Navbar() {
                     </Link>
                   </DropdownMenuItem>
                 )}
-                <DropdownMenuItem onClick={handleSignOut} className="cursor-pointer text-destructive">
-                  <LogOut className="w-4 h-4 mr-2" />
-                  Sign Out
-                </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+  <button onClick={handleSignOut} className="w-full text-left text-destructive flex items-center">
+    <LogOut className="w-4 h-4 mr-2" />
+    Sign Out
+  </button>
+</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
